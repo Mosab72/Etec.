@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عمليات اعتماد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__content">
+        <span class="eyebrow">Dashboard</span>
+        <h1>عمليات اعتماد</h1>
+        <p id="heroSubtitle"></p>
+        <div class="hero__meta" id="heroMeta"></div>
+      </div>
+      <div class="hero__glow"></div>
+    </header>
+
+    <main class="layout">
+      <section class="summary-grid" id="summaryGrid"></section>
+
+      <section class="control-panel card">
+        <div class="control-panel__top">
+          <div>
+            <h2>استعراض النتائج</h2>
+            <p>فلتر بالملف أو ابحث بالاسم أو اعرض السجلات غير المكتملة.</p>
+          </div>
+          <div class="badge-pill">جاهز للرفع على GitHub Pages</div>
+        </div>
+        <div class="controls">
+          <div class="tabs" id="sectionTabs"></div>
+          <div class="filters-row">
+            <input id="searchInput" type="search" placeholder="ابحث باسم الشخص أو المقيم..." />
+            <select id="sortSelect">
+              <option value="avg_desc">الترتيب: الأعلى متوسطًا</option>
+              <option value="avg_asc">الترتيب: الأقل متوسطًا</option>
+              <option value="name_asc">الترتيب: الاسم أ-ي</option>
+              <option value="evals_desc">الترتيب: الأكثر تقييمات</option>
+            </select>
+            <label class="checkbox-wrap">
+              <input id="showUnidentified" type="checkbox" />
+              <span>إظهار السجلات غير المكتملة</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-overview card" id="sectionOverview"></section>
+
+      <section class="content-grid">
+        <div class="card people-card">
+          <div class="card-head">
+            <div>
+              <h3>الأشخاص والمتوسطات</h3>
+              <p id="peopleCountLabel"></p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>المتوسط</th>
+                  <th>من 5</th>
+                  <th>عدد التقييمات</th>
+                  <th>عدد المقيمين</th>
+                  <th>تفاصيل</th>
+                </tr>
+              </thead>
+              <tbody id="peopleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="card details-card" id="detailsPanel">
+          <div class="empty-state">
+            <h3>اختر اسمًا من الجدول</h3>
+            <p>ستظهر هنا كل تفاصيل التقييمات: المتوسط، عدد التقييمات، أسماء المقيمين، البرامج، الجامعات، والملاحظات.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card unidentified-card" id="unidentifiedSection" hidden></section>
+    </main>
+  </div>
+
+  <script src="contracts_data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
